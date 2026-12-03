@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Guzmán · IA y automatización</title>
+<meta name="description" content="Oscar Guzmán, Full Stack Engineer en Guadalajara, México. Agentes con LLMs, automatización de procesos, backends con FastAPI y visión por computadora.">
+<meta property="og:title" content="Oscar Guzmán · IA y automatización">
+<meta property="og:description" content="Sistemas de IA que funcionan en producción: agentes con LLMs, automatización, FastAPI y visión por computadora.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oscario04.github.io/">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0a0f1c; --bg2:#0f1a2e; --surface:#0d1321; --surface2:#111a2c; --line:#1e293b;
+    --text:#e2e8f0; --strong:#f8fafc; --muted:#94a3b8; --faint:#64748b; --accent:#4cc9ff;
+    --sans:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --max:1120px; --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  ::selection{background:rgba(76,201,255,.3)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(10,15,28,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-bottom-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:600;color:var(--strong);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--strong)}
+  @media (max-width:720px){.links{gap:16px}.links a.hide-sm{display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1200px 500px at 80% 30%,rgba(76,201,255,.08),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2))}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;min-height:calc(92vh - 64px);gap:24px;padding-top:40px;padding-bottom:56px}
+  .eyebrow{font:500 13px/1.5 var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:22px}
+  h1{font-size:clamp(36px,5.4vw,62px);line-height:1.06;letter-spacing:-.035em;color:var(--strong);margin:0 0 22px;font-weight:650}
+  h1 span{color:var(--accent)}
+  .lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:560px;margin:0 0 34px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--strong);transition:border-color .2s,background .2s,transform .2s}
+  .btn:hover{border-color:#334155;background:rgba(255,255,255,.03);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#041018}
+  .btn.primary:hover{background:#6fd4ff}
+  .btn svg{width:18px;height:18px}
+  .meta{margin-top:30px;font-size:14px;color:var(--faint);display:flex;align-items:center;gap:10px}
+  .meta i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .orb-box{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:end}
+  #orb{width:100%;height:100%;display:block;cursor:grab}
+  #orb:active{cursor:grabbing}
+  .orb-hint{position:absolute;bottom:6%;left:0;right:0;text-align:center;font:12px var(--mono);color:var(--faint);opacity:.8}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:8px;gap:8px}
+    .orb-box{order:-1;max-width:210px;justify-self:center}
+    .orb-hint{display:none}
+  }
+
+  .contacts{list-style:none;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;font-size:14px}
+  .contacts a{display:flex;align-items:center;gap:10px;color:var(--muted);min-width:0}
+  .contacts a:hover{color:var(--accent)}
+  .contacts svg{width:16px;height:16px;flex:none;color:var(--accent)}
+  .contacts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .contact .contacts{max-width:720px;margin:40px auto 0;text-align:left}
+  @media (max-width:560px){.contacts{grid-template-columns:1fr}}
+  .nav-mail{height:34px;padding:0 14px;border-radius:8px;border:1px solid rgba(76,201,255,.5);color:var(--accent)!important;display:inline-flex;align-items:center;font-weight:600}
+  .nav-mail:hover{background:rgba(76,201,255,.08)}
+
+  /* sections */
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em;color:var(--strong);margin:0;font-weight:650}
+  .sec-head p{margin:0;color:var(--muted);max-width:480px}
+  .kicker{font:500 12px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:10px}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+  .metric{padding:26px 20px;border-left:1px solid var(--line)}
+  .metric:first-child{border-left:0}
+  .metric b{display:block;font:600 30px/1.1 var(--mono);color:var(--accent);letter-spacing:-.02em}
+  .metric span{font-size:13px;color:var(--muted)}
+  @media (max-width:820px){.metrics{grid-template-columns:repeat(2,1fr)}.metric{border-left:0;border-top:1px solid var(--line)}.metric:nth-child(-n+2){border-top:0}.metric:nth-child(even){border-left:1px solid var(--line)}.metric:last-child{grid-column:span 2}}
+  .metrics-wrap{padding:0 0 0;margin-top:-1px}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+  .card:hover{border-color:#2b3a52;transform:translateY(-3px)}
+  .card .media{aspect-ratio:16/9;background:#0b1120;border-bottom:1px solid var(--line);overflow:hidden}
+  .card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .media img{transform:scale(1.03)}
+  .card .media.light{background:#fff}
+  .card .media.light img{object-fit:contain;padding:10px}
+  .card .body{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
+  .card .tag{font:500 12px var(--mono);color:var(--faint);margin-bottom:10px}
+  .card h3{margin:0 0 10px;font-size:22px;letter-spacing:-.015em;color:var(--strong);font-weight:620}
+  .card p{margin:0 0 18px;color:var(--muted);font-size:15px}
+  .card ul{margin:0 0 20px;padding:0;list-style:none;font-size:14.5px;color:var(--text)}
+  .card li{padding-left:18px;position:relative;margin:6px 0}
+  .card li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--accent)}
+  .card .kpi{display:flex;align-items:baseline;gap:10px;margin:auto 0 16px}
+  .card .kpi b{font:600 24px var(--mono);color:var(--accent)}
+  .card .kpi span{font-size:13px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;color:var(--muted);border:1px solid #2a3547;background:rgba(255,255,255,.02);padding:4px 9px;border-radius:6px}
+  .card .go{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--faint);transition:color .2s,border-color .2s;background:rgba(13,19,33,.8)}
+  .card:hover .go{color:var(--accent);border-color:var(--accent)}
+  .card .go svg{width:16px;height:16px}
+
+  .wide{grid-column:1/-1}
+  .feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .feature .body{padding:36px}
+  .feature h3{font-size:30px}
+  .pipeline{border-left:1px solid var(--line);background:linear-gradient(160deg,#0b1222,#0d1630);padding:36px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .step{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(10,15,28,.6);font-size:14px;color:var(--text)}
+  .step small{display:block;color:var(--faint);font-size:12px}
+  .step .n{font:600 12px var(--mono);color:var(--accent);width:26px;height:26px;border-radius:6px;border:1px solid rgba(76,201,255,.4);display:grid;place-items:center;flex:none}
+  .step.gate{border-color:rgba(76,201,255,.45);background:rgba(76,201,255,.06)}
+  .arrow{height:10px;margin-left:26px;border-left:1px dashed #334155}
+  @media (max-width:820px){.feature{grid-template-columns:1fr}.pipeline{border-left:0;border-top:1px solid var(--line)}.feature .body,.pipeline{padding:26px}}
+
+  /* areas */
+  .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .area{padding:28px 24px;border-left:1px solid var(--line);background:var(--surface)}
+  .area:first-child{border-left:0}
+  .area h3{font-size:17px;color:var(--strong);margin:14px 0 12px;font-weight:600}
+  .area ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+  .area li{margin:7px 0}
+  .area svg{width:26px;height:26px;color:var(--accent)}
+  @media (max-width:980px){.areas{grid-template-columns:repeat(2,1fr)}.area:nth-child(3){border-left:0}.area:nth-child(n+3){border-top:1px solid var(--line)}}
+  @media (max-width:560px){.areas{grid-template-columns:1fr}.area{border-left:0!important}.area+.area{border-top:1px solid var(--line)}}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .about p{color:var(--muted);margin:0 0 18px;font-size:17px}
+  .about p strong{color:var(--text);font-weight:600}
+  .timeline{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:30px}
+  .tl{position:relative}
+  .tl::before{content:"";position:absolute;left:-33px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl .when{font:12px var(--mono);color:var(--faint)}
+  .tl h4{margin:4px 0 4px;color:var(--strong);font-size:17px;font-weight:600}
+  .tl .org{color:var(--accent);font-size:14px}
+  .tl p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+  @media (max-width:860px){.about{grid-template-columns:1fr;gap:40px}}
+
+  /* stack */
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .stack div h4{font:500 12px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+  @media (max-width:860px){.stack{grid-template-columns:repeat(2,1fr)}}
+
+  /* contact */
+  .contact{text-align:center;padding:120px 0;border-bottom:0;background:radial-gradient(800px 300px at 50% 0%,rgba(76,201,255,.08),transparent 70%)}
+  .contact h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.03em;color:var(--strong);margin:0 auto 18px;max-width:760px;font-weight:650;line-height:1.1}
+  .contact p{color:var(--muted);margin:0 auto 36px;max-width:520px}
+  .contact .cta{justify-content:center}
+  .mail{font:15px var(--mono);color:var(--muted);margin-top:22px}
+  .mail a:hover{color:var(--accent)}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--faint)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap">
+    <a class="brand" href="#"><i></i>Oscar Guzmán</a>
+    <div class="links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#areas" class="hide-sm">Áreas</a>
+      <a href="#sobre-mi" class="hide-sm">Sobre mí</a>
+      <a href="mailto:oscar.david.guzman.mares2004@gmail.com" class="nav-mail">Escríbeme</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Full Stack Engineer · IA y automatización</div>
+      <h1>Construyo sistemas de IA que <span>funcionan en producción.</span></h1>
+      <p class="lead">Agentes con LLMs, automatización de procesos de negocio, servicios backend y modelos de visión por computadora. Del análisis del problema al despliegue, con evaluación rigurosa y control de costos.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="mailto:oscar.david.guzman.mares2004@gmail.com">Escribir un correo</a>
+      </div>
+      <div class="meta"><i></i>Guadalajara, México · Abierto a colaborar en proyectos de IA y automatización</div>
+      <ul class="contacts">
+          <li><a href="mailto:oscar.david.guzman.mares2004@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>oscar.david.guzman.mares2004@gmail.com</span></a></li>
+          <li><a href="mailto:oscar.guzman@antropa.ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>oscar.guzman@antropa.ai</span></a></li>
+          <li><a href="https://www.linkedin.com/in/oscar-guzman-496329280" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>linkedin.com/in/oscar-guzman-496329280</span></a></li>
+          <li><a href="https://github.com/Oscario04" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>github.com/Oscario04</span></a></li>
+        </ul>
+    </div>
+    <div class="orb-box">
+      <canvas id="orb" aria-label="Esfera de partículas de Odelan, interactiva" role="img"></canvas>
+      <div class="orb-hint">arrastra para girar</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap metrics-wrap" style="padding-top:56px;padding-bottom:0">
+  <div class="metrics reveal">
+    <div class="metric"><b>0.859</b><span>F1 macro en visión</span></div>
+    <div class="metric"><b>68</b><span>FPS de inferencia en CPU</span></div>
+    <div class="metric"><b>~2%</b><span>de CPU para el wake word</span></div>
+    <div class="metric"><b>0.009</b><span>MAE del swap-test cuántico</span></div>
+    <div class="metric"><b>1,500</b><span>corridas experimentales</span></div>
+  </div>
+</div>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Proyectos</span><h2>Trabajo seleccionado</h2></div>
+      <p>Proyectos propios y de investigación con código abierto. Cada uno incluye métricas reales y decisiones de ingeniería documentadas.</p>
+    </div>
+
+    <div class="grid">
+      <a class="card feature reveal" href="https://github.com/Oscario04/odelan" target="_blank" rel="noopener">
+        <div class="body">
+          <div class="tag">Agente de IA · Voz · macOS</div>
+          <h3>Odelan</h3>
+          <p>Asistente personal por voz que corre por completo en la computadora. Investiga, redacta y ejecuta tareas reales, pero pide aprobación antes de cualquier acción con efectos.</p>
+          <ul>
+            <li>Wake word propio en dos etapas: clasificador ligero entrenado con voz sintética y confirmación con Whisper.</li>
+            <li>LLM híbrido OpenAI / Ollama con fallback automático y memoria semántica con embeddings locales.</li>
+            <li>Correo, calendario, navegador aislado, archivos y control de macOS con una app nativa en Swift.</li>
+          </ul>
+          <div class="kpi"><b>~2%</b><span>de un núcleo en escucha continua</span></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Ollama</span><span class="chip">Whisper</span><span class="chip">Kokoro TTS</span><span class="chip">Swift</span></div>
+        </div>
+        <div class="pipeline" aria-hidden="true">
+          <div class="step"><span class="n">01</span><div>Detector de "Odelan"<small>siempre activo, ~2% de CPU</small></div></div>
+          <div class="arrow"></div>
+          <div class="step"><span class="n">02</span><div>Whisper<small>confirma y transcribe</small></div></div>
+          <div class="arrow"></div>
+          <div class="step"><span class="n">03</span><div>Agente con LLM<small>planea y elige herramientas</small></div></div>
+          <div class="arrow"></div>
+          <div class="step gate"><span class="n">04</span><div>Aprobación humana<small>solo si la acción tiene efectos</small></div></div>
+          <div class="arrow"></div>
+          <div class="step"><span class="n">05</span><div>Ejecución y respuesta por voz<small>Kokoro TTS</small></div></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/Oscario04/nutrivision-mx" target="_blank" rel="noopener">
+        <div class="media"><img style="object-position:center top" src="img/nutrivision.jpg" alt="NutriVisión MX reconociendo tacos con 89% de confianza y estimando 450 kcal" loading="lazy"></div>
+        <div class="body">
+          <div class="tag">Visión por computadora</div>
+          <h3>NutriVisión MX</h3>
+          <p>Clasificación de platillos mexicanos con estimación de calorías, en tiempo real y en el dispositivo.</p>
+          <ul>
+            <li>MobileNetV3 en ONNX: mismo F1 que EfficientNet-B0 con 1.75 veces menos latencia.</li>
+            <li>Particiones sin fuga con deduplicación pHash y validación externa con ISIA Food-500.</li>
+          </ul>
+          <div class="kpi"><b>0.859</b><span>F1 macro · 68 FPS en CPU</span></div>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">MobileNetV3</span><span class="chip">ONNX Runtime</span><span class="chip">OpenCV</span></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/Oscario04/quantum-kmeans" target="_blank" rel="noopener">
+        <div class="media light"><img src="img/quantum-shots.jpg" alt="Gráfica del error del swap-test según la cantidad de shots, para amplitude y angle embedding" loading="lazy"></div>
+        <div class="body">
+          <div class="tag">Investigación · Tesis</div>
+          <h3>Quantum K-Means</h3>
+          <p>K-Means con distancias estimadas por circuitos cuánticos, comparado contra la versión clásica.</p>
+          <ul>
+            <li>Swap-test con amplitude y angle embedding en Qiskit Aer, de 2 a 32 dimensiones.</li>
+            <li>Con ruido simulado, el amplitude embedding se degrada 6.3 veces contra 2.8 del angle.</li>
+          </ul>
+          <div class="kpi"><b>0.009</b><span>MAE con 4,096 shots</span></div>
+          <div class="chips"><span class="chip">Qiskit</span><span class="chip">Qiskit Aer</span><span class="chip">scikit-learn</span><span class="chip">SciPy</span></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/Oscario04/GdlQueHacerFront" target="_blank" rel="noopener">
+        <div class="body">
+          <div class="tag">Plataforma · Machine learning</div>
+          <h3>GDL Qué Hacer</h3>
+          <p>Plataforma para descubrir eventos en Guadalajara con recomendaciones personalizadas.</p>
+          <ul>
+            <li>Pipeline programado en GitHub Actions: scraping, normalización, geocodificación y puntuación de calidad con ML.</li>
+            <li>Recomendaciones con TF-IDF, KNN y SVM, con manejo de cold start.</li>
+            <li>API con FastAPI y MongoDB Atlas, JWT y panel de moderación.</li>
+          </ul>
+          <div class="kpi"><b>KNN + SVM</b><span>recomendación personalizada</span></div>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">MongoDB</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">GitHub Actions</span></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+
+      <a class="card reveal" href="https://github.com/Oscario04/Vision-Por-computadoras-YOLO" target="_blank" rel="noopener">
+        <div class="body">
+          <div class="tag">Visión por computadora · Video</div>
+          <h3>Conteo de objetos con YOLO</h3>
+          <p>Detección y conteo en tiempo real de objetos que cruzan una línea virtual, usando la cámara del celular como fuente de video.</p>
+          <ul>
+            <li>Conteo de entradas y salidas por clase con Ultralytics ObjectCounter.</li>
+            <li>Grabación simultánea del video anotado y del original para auditoría.</li>
+          </ul>
+          <div class="kpi"><b>IN / OUT</b><span>conteo en tiempo real</span></div>
+          <div class="chips"><span class="chip">YOLO</span><span class="chip">Ultralytics</span><span class="chip">OpenCV</span><span class="chip">Python</span></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+
+      <a class="card reveal wide" href="https://github.com/Oscario04/devlisisback" target="_blank" rel="noopener">
+        <div class="body">
+          <div class="tag">Backend · API</div>
+          <h3>API de captura de leads</h3>
+          <p>Servicio para recibir y notificar solicitudes de contacto desde un sitio web, con protecciones de producción.</p>
+          <ul>
+            <li>Arquitectura por capas: rutas, servicios, repositorios y esquemas.</li>
+            <li>Protección anti-bot con Turnstile, rate limiting, deduplicación y consulta restringida por clave.</li>
+          </ul>
+          <div class="kpi"><b>FastAPI</b><span>desplegada en Vercel</span></div>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">Pydantic v2</span><span class="chip">MongoDB</span><span class="chip">Vercel</span></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Áreas de trabajo</span><h2>En qué puedo ayudar</h2></div>
+      <p>Soluciones completas, desde el modelo hasta la integración con las herramientas que ya usa el negocio.</p>
+    </div>
+    <div class="areas reveal">
+      <div class="area">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 10h4v4h-4z"/></svg>
+        <h3>Agentes con LLMs</h3>
+        <ul><li>RAG sobre datos internos</li><li>Agentes con herramientas y aprobación humana</li><li>Asistentes de voz on-device</li><li>OpenAI y modelos locales</li></ul>
+      </div>
+      <div class="area">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 6h7M18 8.5v7M7.8 7.8l8.4 8.4"/></svg>
+        <h3>Automatización</h3>
+        <ul><li>Flujos en n8n</li><li>WhatsApp, CRMs y hojas de cálculo</li><li>Ingesta y normalización de datos</li><li>Reportes y notificaciones</li></ul>
+      </div>
+      <div class="area">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+        <h3>Backend y plataformas</h3>
+        <ul><li>APIs con FastAPI</li><li>MongoDB y PostgreSQL</li><li>JWT, roles y rate limiting</li><li>Docker, Vercel y CI/CD</li></ul>
+      </div>
+      <div class="area">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3>Visión por computadora</h3>
+        <ul><li>Clasificación y detección</li><li>Conteo en video con YOLO</li><li>Inferencia optimizada con ONNX</li><li>Evaluación sin fuga de datos</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="kicker">Sobre mí</span>
+      <div class="sec-head" style="margin-bottom:28px"><h2>Ingeniería de IA de punta a punta</h2></div>
+      <p>Soy <strong>Full Stack Engineer</strong> en Guadalajara, México. Diseño y construyo sistemas de inteligencia artificial que operan en producción, y trabajo el ciclo completo: análisis del problema, datos, modelado, API, interfaz, despliegue y operación.</p>
+      <p>Doy prioridad a la <strong>evaluación rigurosa</strong>, a la <strong>seguridad</strong> y al <strong>control de costos</strong>, incluido el uso de modelos locales cuando la privacidad o el presupuesto lo requieren.</p>
+      <p>En paralelo, investigo clustering con computación cuántica como parte de mi tesis en la Universidad de Guadalajara.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl">
+        <div class="when">may. 2025 · actualidad</div>
+        <h4>Full Stack Engineer</h4>
+        <div class="org">DataSign S.A. de C.V.</div>
+        <p>Aplicaciones y soluciones de IA para clientes empresariales sobre IBM watsonx: watsonx.ai, watsonx.data y watsonx.governance.</p>
+      </div>
+      <div class="tl">
+        <div class="when">Proyectos con clientes</div>
+        <h4>Plataformas y automatización</h4>
+        <div class="org">LMS, automatización y sistemas a la medida</div>
+        <p>Plataforma de cursos para ANTROPA, automatización de pedidos por WhatsApp con n8n, detección de marcas con IA y sistemas de punto de venta y logística.</p>
+      </div>
+      <div class="tl">
+        <div class="when">En curso</div>
+        <h4>Lic. en Inteligencia Artificial y Ciencia de Datos</h4>
+        <div class="org">Universidad de Guadalajara · CUGDL</div>
+        <p>Tesis: K-Means con distancias estimadas por circuitos cuánticos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Stack</span><h2>Herramientas</h2></div>
+    </div>
+    <div class="stack reveal">
+      <div><h4>IA y datos</h4><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">OpenAI</span><span class="chip">Ollama</span><span class="chip">RAG</span><span class="chip">Whisper</span><span class="chip">YOLO</span><span class="chip">ONNX</span><span class="chip">Qiskit</span><span class="chip">IBM watsonx</span></div></div>
+      <div><h4>Backend</h4><div class="chips"><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">PostGIS</span><span class="chip">JWT</span></div></div>
+      <div><h4>Frontend</h4><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Vite</span><span class="chip">Swift</span></div></div>
+      <div><h4>Automatización e infraestructura</h4><div class="chips"><span class="chip">n8n</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Vercel</span><span class="chip">Linux</span><span class="chip">Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap reveal">
+    <span class="kicker">Contacto</span>
+    <h2>¿Tienes un proyecto de IA o automatización?</h2>
+    <p>Abierto a colaborar en proyectos de IA y automatización. Escríbeme por correo o por LinkedIn.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:oscar.david.guzman.mares2004@gmail.com">Escribir un correo</a>
+      <a class="btn" href="https://www.linkedin.com/in/oscar-guzman-496329280" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Oscario04" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <ul class="contacts">
+          <li><a href="mailto:oscar.david.guzman.mares2004@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>oscar.david.guzman.mares2004@gmail.com</span></a></li>
+          <li><a href="mailto:oscar.guzman@antropa.ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>oscar.guzman@antropa.ai</span></a></li>
+          <li><a href="https://www.linkedin.com/in/oscar-guzman-496329280" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>linkedin.com/in/oscar-guzman-496329280</span></a></li>
+          <li><a href="https://github.com/Oscario04" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>github.com/Oscario04</span></a></li>
+        </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Oscar Guzmán</span><span>Guadalajara, México</span></div>
+</footer>
+
+<script>
+(() => {
+  // Cabecera con borde al hacer scroll
+  const header = document.getElementById('top');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+  // Aparición suave de secciones
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Esfera de partículas de Odelan (misma lógica que la app: puntos en una esfera de Fibonacci)
+  const canvas = document.getElementById('orb');
+  const ctx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 900, pts = [], golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = golden * i;
+    pts.push({x: Math.cos(t) * r, y, z: Math.sin(t) * r, j: Math.random() * Math.PI * 2});
+  }
+  let w = 0, h = 0, dpr = 1, angle = 0.6, tilt = 0.35, vel = 0.003, time = 0;
+  let dragging = false, lastX = 0, lastY = 0, hover = 0, targetHover = 0;
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resize); resize();
+
+  const pos = e => (e.touches ? e.touches[0] : e);
+  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    vel = dx * 0.0009; tilt = Math.max(-1.1, Math.min(1.1, tilt + dy * 0.004));
+    angle += dx * 0.006; lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => dragging = false);
+  canvas.addEventListener('pointerleave', () => { targetHover = 0; });
+  canvas.addEventListener('pointerenter', () => { targetHover = 1; });
+
+  function frame() {
+    time += 0.016;
+    hover += (targetHover - hover) * 0.05;
+    if (!dragging) { vel += (0.003 - vel) * 0.02; angle += vel; tilt += (0.35 - tilt) * 0.01; }
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2;
+    const R = Math.min(w, h) * 0.36 * (1 + Math.sin(time * 1.6) * 0.012 + hover * 0.03);
+    const glow = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.5);
+    glow.addColorStop(0, `rgba(76,201,255,${0.10 + hover * 0.05})`);
+    glow.addColorStop(1, 'rgba(76,201,255,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+    const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tilt), st = Math.sin(tilt);
+    for (const p of pts) {
+      const jit = 1 + Math.sin(time * 3 + p.j) * 0.006 * (1 + hover * 2);
+      let x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, y = p.y;
+      const y2 = y * ct - z * st; z = y * st + z * ct; y = y2;
+      const d = (z + 1) / 2;
+      ctx.fillStyle = `rgba(76,201,255,${0.12 + d * 0.78})`;
+      const s = 0.7 + d * 1.9;
+      ctx.beginPath(); ctx.arc(cx + x * R * jit, cy + y * R * jit, s / 2, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
